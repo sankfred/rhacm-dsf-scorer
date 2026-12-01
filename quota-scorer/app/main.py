@@ -174,6 +174,9 @@ PROMETHEUS_QUERY = os.getenv(
 SCORE_NAME = os.getenv("SCORE_NAME", "cpu_mem_quota_pct_score")
 # Agents on every managed cluster must call the local Service — if this is
 # omitted, DSF derives scoringEndpoint from configURL and all spokes hit one Route.
+# DSF may still rewrite spoke scoringEndpoint to source.host+/scoring (Thanos);
+# repair with scripts/06-demo.sh fix-endpoints until upstream is fixed:
+# https://github.com/open-cluster-management-io/dynamic-scoring-framework/issues/34
 SCORING_HOST = os.getenv(
     "SCORING_HOST",
     "http://rhacm-scorer.dynamic-scoring.svc:8000",

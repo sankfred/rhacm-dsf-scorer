@@ -67,6 +67,7 @@ label_aps_regions() {
 # DSF hub sync sometimes sets scoringEndpoint to the Prometheus host
 # (…thanos…/scoring) instead of the local scorer Service. Repair both the
 # hub ManifestWork and the spoke ConfigMap, then bounce the agent.
+# Upstream: https://github.com/open-cluster-management-io/dynamic-scoring-framework/issues/34
 SCORING_ENDPOINT_LOCAL="${SCORING_ENDPOINT_LOCAL:-http://rhacm-scorer.dynamic-scoring.svc:8000/scoring}"
 
 _fix_scoring_endpoint_json() {

@@ -6,6 +6,9 @@ metadata:
 spec:
   description: CPU/memory remaining resourcequota score (higher = more available capacity)
   # None: do not pull /config; use source.params / scoring.* from this CR.
+  # Note: None does not fix DSF rewriting scoringEndpoint to source.host+/scoring
+  # (https://github.com/open-cluster-management-io/dynamic-scoring-framework/issues/34).
+  # Still run: bash scripts/06-demo.sh fix-endpoints
   configSyncMode: None
   configURL: http://dummy.dynamic-scoring.svc.cluster.local:8000/config
   location: Internal
@@ -25,6 +28,7 @@ spec:
       step: 15
   scoring:
     # Per-cluster in-cluster Service. Do not point at a single cluster Route.
+    # DSF may still distribute source.host+/scoring instead — see issue #34.
     host: http://rhacm-scorer.dynamic-scoring.svc:8000
     path: /scoring
     params:

@@ -167,6 +167,7 @@ case "$ACTION" in
     ;;
   fix-endpoints)
     # Work around DSF rewriting scoringEndpoint to Thanos (agent 401s).
+    # https://github.com/open-cluster-management-io/dynamic-scoring-framework/issues/34
     fix_scoring_endpoints
     echo "Done. Re-check agents with: bash scripts/06-demo.sh scores"
     ;;
@@ -177,6 +178,6 @@ case "$ACTION" in
     echo "  watch            — refresh score values every ${WATCH_INTERVAL}s"
     echo "  scores           — snapshot current scores"
     echo "  placement        — apply quota-scorer Placement (excludes local-cluster)"
-    echo "  fix-endpoints    — repair scoringEndpoint → local rhacm-scorer (fixes agent 401s)"
+    echo "  fix-endpoints    — repair scoringEndpoint → local rhacm-scorer (DSF issue #34)"
     ;;
 esac

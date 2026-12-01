@@ -34,6 +34,7 @@ if oc get mco observability >/dev/null 2>&1; then
 fi
 
 echo ""
+# Workaround for https://github.com/open-cluster-management-io/dynamic-scoring-framework/issues/34
 echo "Repairing per-cluster scoringEndpoint (DSF may point agents at Thanos)..."
 sleep 15
 fix_scoring_endpoints

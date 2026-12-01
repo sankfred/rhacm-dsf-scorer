@@ -12,7 +12,8 @@ CLUSTERS="${@:-$(cluster_names)}"
 
 echo "=== Step 5: Verify ==="
 
-# DSF Full sync can rewrite scoringEndpoint to Thanos (/scoring → 401).
+# DSF can rewrite scoringEndpoint to Thanos (/scoring → 401).
+# https://github.com/open-cluster-management-io/dynamic-scoring-framework/issues/34
 # Re-assert the in-cluster scorer Service before checking agents/scores.
 fix_scoring_endpoints
 
